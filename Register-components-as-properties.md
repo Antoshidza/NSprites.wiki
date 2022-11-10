@@ -11,7 +11,7 @@ First of all to let system render anything we need to send data to GPU. System d
 Matrix types are only square because HLSL only supports those.
 There is two ways to register component as render property.
 
-#### Using `InstancedPropertyComponent` attribute
+### Using `InstancedPropertyComponent` attribute
 ```csharp
 // ...
 [assembly: InstancedPropertyComponent(typeof(WorldPosition2D), "_pos2D", PropertyFormat.Float2)]
@@ -24,7 +24,7 @@ public struct WorldPosition2D : IComponentData
 Inside `OnCreate` method `SpriteRenderingSystem` will searh for all components marked with this attribute using reflection. So this is the most handy one way to do it.
 > Note: attribute use assembly level to let client mark components which are outside from local assembly.
 
-#### Using `SpriteRenderingSystem.BindComponent` method
+### Using `SpriteRenderingSystem.BindComponent` method
 Though you can do all things by yourself if you want
 ```csharp
 renderSystem.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), PropertyFormat.Float2);
