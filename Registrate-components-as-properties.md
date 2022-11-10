@@ -1,0 +1,33 @@
+First of all to let system render anything we need to send data to GPU. System does this using `ComputeBuffer`. So we need to tell system which entity component contains data related to render process. Such components should only contain this types of data:
+| int | float |
+| ------ | ------ |
+| int2 | float2 |
+| int3 | float3 |
+| int4 | float4 |
+| int2x2 | float2x2 |
+| int3x3 | float3x3 |
+| int4x4 | float4x4 |
+
+Matrix types are only square because HLSL only supports those.
+There is two ways to registrate component as render property.
+
+## Using `InstancedPropertyComponent` attribute
+```csharp
+// ...
+[assembly: InstancedPropertyComponent(typeof(WorldPosition2D), "_pos2D", PropertyFormat.Float2)]
+// ...
+public struct WorldPosition2D : IComponentData
+{
+    public float2 value;
+}
+```
+Inside `OnCreate` method `SpriteRenderingSystem` will searh for all components marked with this attribute using reflection. So this is the most handy one way to do it. Attribute using assembly level to let client mark components which are outside from local assembly.
+
+## Using `SpriteRenderingSystem.BindComponent` method
+Though you can do all things by yourself if you want
+```csharp
+renderSystem.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), PropertyFormat.Float2);
+// or overload method
+var pos2D_propID = Shader.PropertyToID("_pos2D");
+renderSystem.BindComponentToShaderProperty(pos2D_propID, typeof(WorldPosition2D), PropertyFormat.Float2);
+```
