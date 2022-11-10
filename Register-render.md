@@ -2,7 +2,7 @@ We need to tell `SpriteRenderingSystem` how to render sprites, meaning what mate
 
 The easiest way is:
 ```csharp
-renderSystem.Register
+renderSystem.RegisterRender
 (
     renderID,           // unique render ID
     material,           // material with [Enable GPU Instancing] enabled and shader supporting instancing
