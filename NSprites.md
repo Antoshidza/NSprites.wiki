@@ -11,4 +11,4 @@ So! NSprites is ECS based sprite rendering framework. It was designed to provide
 * Most of your sprites use unique Material / Textures / Shaders, so it can't be rendered per one drawcall (or you don't want to make it so). 
 
 ## Getting started
-I believe I've described basics in projects's [ReadMe](https://github.com/Antoshidza/NSprites#readme). Described solution is the most default you can rich without futher wiki reading.
+I believe I've described basics in projects's [ReadMe](https://github.com/Antoshidza/NSprites#readme). Described solution is the most default you can reach without further wiki reading.
