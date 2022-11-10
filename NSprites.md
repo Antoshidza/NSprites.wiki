@@ -1,3 +1,4 @@
+##### About
 Welcome to the NSprites documentation! There you can read about framework, how to use it and how it works in details.
 
 > Note: This documentation expects that you are familiar with the basic concepts of DOTS.
