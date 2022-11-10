@@ -11,7 +11,7 @@ There is three modes provided by `PropertyUpdateMode`:
 
 > :warning: NOTE: **`Reactive`** and **`Static`** synced and allocated per-chunk, so to use this properties entity should have some internal components client can add with
 ```csharp
-EntityManager.AddSpriteRenderComponents(Entity entity, int renderID = 0, bool hasReactiveComponents = true)
+EntityManager.AddSpriteRenderComponents(Entity entity, int renderID = 0, bool hasPointerComponents = true)
 ```
 Such components needed to access right data. Inside shader client should define additional `StructuredBuffer<int> _propertyPointers;` which provides correct property index. So process should look like:
 ```hlsl
