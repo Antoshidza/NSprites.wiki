@@ -1,4 +1,3 @@
-# [About](https://github.com/Antoshidza/NSprites/wiki)
 # Documentation
 1. [Register components as properties](https://github.com/Antoshidza/NSprites/wiki/Register-components-as-properties)
 2. [Prepare compatible material](https://github.com/Antoshidza/NSprites/wiki/Prepare-compatible-material)
