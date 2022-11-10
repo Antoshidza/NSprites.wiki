@@ -13,7 +13,7 @@ renderSystem.RegisterRender
     }
 );
 ```
-But in the end system wants to get `PropertyData[]` which is just struct with int for shader's property ID and [`PropertyUpdateMode`](https://github.com/Antoshidza/NSprites/wiki/Property-update-modes) for update mode fields. You can prepare it somewhere in your project and pass as array to avoid extra `Shader.PropertyToID(string)`.
+But in the end system wants to get `PropertyData[]` which is just struct with `int` for shader's property ID and [`PropertyUpdateMode`](https://github.com/Antoshidza/NSprites/wiki/Property-update-modes) for update mode fields. You can prepare it somewhere in your project and pass as array to avoid extra `Shader.PropertyToID(string)`.
 
 There is also three additional optional parameters:
 * **`MaterialPropertyBlock`** - system uses instance of this class to set `ComputeBuffer` to `Material`, so if you want some custom override pass your instance. But don't destroy it until rendering process goes, any buffer allocation will require valid `MaterialPropertyBlock`.
