@@ -9,7 +9,7 @@ First of all to let system render anything we need to send data to GPU. System d
 | int4x4 | float4x4 |
 
 Matrix types are only square because HLSL only supports those.
-There is two ways to registrate component as render property.
+There is two ways to register component as render property.
 
 #### Using `InstancedPropertyComponent` attribute
 ```csharp
