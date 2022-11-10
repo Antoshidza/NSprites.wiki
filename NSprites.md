@@ -7,7 +7,7 @@ So! NSprites is ECS based sprite rendering framework. It was designed to provide
 ## When to use NSprites
 * Your project use sprites and it is near to pure ECS style, so ypu want everything be an entity
 * You have A LOT of sprites which can be rendered with same material and same texture (like you making your [Factorio](https://www.factorio.com/) game)
-##### When not to use NSprites
+## When not to use NSprites
 * Most of your sprites use unique Material / Textures / Shaders, so it can't be rendered per one drawcall (or you don't want to make it so). 
 
 ## Getting started
