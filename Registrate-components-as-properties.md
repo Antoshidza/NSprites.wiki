@@ -11,7 +11,7 @@ First of all to let system render anything we need to send data to GPU. System d
 Matrix types are only square because HLSL only supports those.
 There is two ways to registrate component as render property.
 
-## Using `InstancedPropertyComponent` attribute
+#### Using `InstancedPropertyComponent` attribute
 ```csharp
 // ...
 [assembly: InstancedPropertyComponent(typeof(WorldPosition2D), "_pos2D", PropertyFormat.Float2)]
@@ -23,7 +23,7 @@ public struct WorldPosition2D : IComponentData
 ```
 Inside `OnCreate` method `SpriteRenderingSystem` will searh for all components marked with this attribute using reflection. So this is the most handy one way to do it. Attribute using assembly level to let client mark components which are outside from local assembly.
 
-## Using `SpriteRenderingSystem.BindComponent` method
+#### Using `SpriteRenderingSystem.BindComponent` method
 Though you can do all things by yourself if you want
 ```csharp
 renderSystem.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), PropertyFormat.Float2);
@@ -31,3 +31,7 @@ renderSystem.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), Pr
 var pos2D_propID = Shader.PropertyToID("_pos2D");
 renderSystem.BindComponentToShaderProperty(pos2D_propID, typeof(WorldPosition2D), PropertyFormat.Float2);
 ```
+
+> :grey_exclamation: Note: If entity being rendered as sprite but has no declared component properties error will appear in console
+
+> :bulb: Tip: You can use NSPRITES_PROPERTY_FALLBACK_ENABLE directive to let system write default values if no component was attached to entity
