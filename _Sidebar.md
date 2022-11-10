@@ -3,3 +3,4 @@
 2. [Prepare compatible material](https://github.com/Antoshidza/NSprites/wiki/Prepare-compatible-material)
 3. [Property update modes](https://github.com/Antoshidza/NSprites/wiki/Property-update-modes)
 4. [Register render](https://github.com/Antoshidza/NSprites/wiki/Register-render)
+5. [Create sprite entity](https://github.com/Antoshidza/NSprites/wiki/Create-sprite-entity)
