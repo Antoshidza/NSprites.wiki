@@ -32,7 +32,7 @@ renderSystem.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), Pr
 var pos2D_propID = Shader.PropertyToID("_pos2D");
 renderSystem.BindComponentToShaderProperty(pos2D_propID, typeof(WorldPosition2D), PropertyFormat.Float2);
 ```
-
+***
 > :grey_exclamation: Note: If entity being rendered as sprite but has no declared component properties error will appear in console
 
 > :bulb: Tip: You can use NSPRITES_PROPERTY_FALLBACK_ENABLE directive to let system write default values if no component was attached to entity
