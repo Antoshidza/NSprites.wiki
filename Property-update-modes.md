@@ -46,3 +46,6 @@ If you use any disabled mode he will be treated as nearest possible enabled mode
 |----|----|----|
 |EachUpdate|Reactive|Reactive|
 |Static|EachUpdate|Static|
+
+## Recomedations
+Use **`Reactive`** for any data which can be mutated and **`Static`** for any mutable data (changeble at 1st frame before `SpriteRenderingSystem.OnUpdate`). **`EachUpdate`** is legacy mode from previous state of package, the only reason to use it is when you 100% sure you're updating data just every frame and has no other **`Reactive`** or **`Static`** properties in particular render, so a little part of calculations can be saved.
