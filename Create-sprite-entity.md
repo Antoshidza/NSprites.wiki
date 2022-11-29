@@ -6,4 +6,4 @@ entityManager.AddSpriteRenderComponents(spriteEntity, renderID);
 entityManager.AddComponentData(new WorldPosition2D());          
 entityManager.AddComponentData(new SpriteColor(Color.White));
 ```
-> Note: `entityManager.AddSpriteRenderComponents` method required because entity should have some internal components like it described [here](https://github.com/Antoshidza/NSprites/wiki/Property-update-modes#recommendations).
+> Note: `EntityManager.AddSpriteRenderComponents` method required because entity should have some internal components like it described [here](https://github.com/Antoshidza/NSprites/wiki/Property-update-modes#recommendations).
