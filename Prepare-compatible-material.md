@@ -1,4 +1,4 @@
-To make render possible we also need to write instancing compatible Material. There is two requirements:
+To make render possible we also need to create instancing compatible Material. There is two requirements:
 * Material supports instancing
 * Shader supports instancing
 
