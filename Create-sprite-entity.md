@@ -15,6 +15,9 @@ Since bakers have no API to add chunk components there is no way to implement ex
 [WorldSystemFilter(WorldSystemFilterFlags.BakingSystem)]
 private partial struct SpriteRendererBakingSystem : ISystem
 {
+    [TemporaryBakingType]
+    public struct AddNSpritesComponentsRequest : IComponentData {}
+
     private EntityQuery _query;
 
     public void OnCreate(ref SystemState state)
