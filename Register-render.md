@@ -1,8 +1,12 @@
-We need to tell `SpriteRenderingSystem` how to render sprites, meaning what material it should use and with what component properties. In general all we need is to pass unique ID, `Material` and set of properties IDs with `PropertyUpdateMode`.
+We need to tell system how to render sprites, meaning what material it should use and with what component properties. In general all we need is to pass unique ID, `Material` and set of properties IDs with `PropertyUpdateMode`.
 
 The easiest way is:
 ```csharp
-renderSystem.RegisterRender
+// access to system singleton to register data
+if (!SystemAPI.ManagedAPI.TryGetSingleton<RenderArchetypeStorage>(out var renderArchetypeStorage))
+    return;
+
+renderArchetypeStorage.RegisterRender
 (
     renderID,           // unique render ID
     material,           // material with [Enable GPU Instancing] enabled and shader supporting instancing
