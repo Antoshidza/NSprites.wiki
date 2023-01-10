@@ -10,7 +10,7 @@ First of all to let system render anything we need to send data to GPU. System d
 
 Matrix types are only square because HLSL only supports those.
 
-## **How to register component as render property.**
+## **How to register component as render property**
 
 ### Using `InstancedPropertyComponent` attribute
 ```csharp
@@ -22,16 +22,20 @@ public struct WorldPosition2D : IComponentData
     public float2 value;
 }
 ```
-Inside `OnCreate` method `SpriteRenderingSystem` will searh for all components marked with this attribute using reflection. So this is the most handy one way to do it.
+All components marked with this attribute will be gathered automatically using reflection. So this is the most handy one way to do it.
 > Note: attribute use assembly level to let client mark components which are outside from local assembly.
 
-### Using `SpriteRenderingSystem.BindComponent` method
+### Using `RenderArchetypeStorage.BindComponent` method
 Though you can do all things by yourself if you want
 ```csharp
-renderSystem.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), PropertyFormat.Float2);
+// access to system singleton to register data
+if (!SystemAPI.ManagedAPI.TryGetSingleton<RenderArchetypeStorage>(out var renderArchetypeStorage))
+    return;
+
+renderArchetypeStorage.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), PropertyFormat.Float2);
 // or overload method
 var pos2D_propID = Shader.PropertyToID("_pos2D");
-renderSystem.BindComponentToShaderProperty(pos2D_propID, typeof(WorldPosition2D), PropertyFormat.Float2);
+renderArchetypeStorage.BindComponentToShaderProperty(pos2D_propID, typeof(WorldPosition2D), PropertyFormat.Float2);
 ```
 ***
 > :grey_exclamation: Note: If entity being rendered as sprite but has no declared component properties error will appear in console
