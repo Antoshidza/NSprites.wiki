@@ -10,7 +10,7 @@ There is three modes provided by `PropertyUpdateMode`:
 * **`EachUpdate`** - sync data every update without any filter
 
 ## Recommendations
-Use **`Reactive`** for any data which can be mutated and **`Static`** for any immutable data (mutable only __at 1st frame before `SpriteRenderingSystem.OnUpdate`). 
+Use **`Reactive`** for any data which can be mutated and **`Static`** for any immutable data (mutable only at 1st frame before `SpriteRenderingSystem.OnUpdate`). 
 > **`EachUpdate`** is legacy mode from previous state of package, the only reason to use it is when you 100% sure you're updating data just every frame and has no other **`Reactive`** or **`Static`** properties in particular render, so a little part of calculations can be saved.
 
 :warning: **`Reactive`** and **`Static`** synced and allocated per-chunk, so to use this properties entity should have some internal components client which you can add with
