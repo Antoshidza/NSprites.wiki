@@ -6,38 +6,16 @@ entityManager.AddSpriteRenderComponents(spriteEntity, renderID);
 entityManager.AddComponentData(new WorldPosition2D());          
 entityManager.AddComponentData(new SpriteColor(Color.White));
 ```
-> Note: `EntityManager.AddSpriteRenderComponents` method required because entity should have some internal components like it described [here](https://github.com/Antoshidza/NSprites/wiki/Property-update-modes#recommendations).
-
-### Problems with baking
-Since bakers have no API to add chunk components there is no way to implement extensions methods for adding required components. So for now I would recommend to implement baking system which will add components through query.
+Or do it from your baker class
 ```csharp
-[BurstCompile]
-[WorldSystemFilter(WorldSystemFilterFlags.BakingSystem)]
-private partial struct SpriteRendererBakingSystem : ISystem
+private class Baker : Baker<SpriteAuthoring>
 {
-    [TemporaryBakingType]
-    public struct AddNSpritesComponentsRequest : IComponentData {}
-
-    private EntityQuery _query;
-
-    public void OnCreate(ref SystemState state)
+    public override void Bake(SpriteAuthoring authoring)
     {
-        _query = state.GetEntityQuery
-        (
-            new EntityQueryDesc
-            {
-                All = new ComponentType[] { ComponentType.ReadOnly<AddNSpritesComponentsRequest>() }, // here is your's trigger component
-                Options = EntityQueryOptions.IncludePrefab
-            }
-        );
-    }
-
-    public void OnDestroy(ref SystemState state) {}
-
-    public void OnUpdate(ref SystemState state)
-    {
-        // add sprite render components to each entity which will be registered as sprite
-        state.EntityManager.AddSpriteRenderComponents(_query);
+        AddComponent(new WorldPosition2D { Value = new float2(authoring.transform.position.x, authoring.transform.position.y) });
+        AddComponent(new SpriteColor { Value = Color.White });
+        this.AddSpriteComponents(authoring.RenderID); // Render ID is client defined unique per-render archetype int. You can define it manually or for example use Material's instance ID or whatever else.
     }
 }
 ```
+> Note: This methods required because entity should have some internal components like it described [here](https://github.com/Antoshidza/NSprites/wiki/Property-update-modes#recommendations).
