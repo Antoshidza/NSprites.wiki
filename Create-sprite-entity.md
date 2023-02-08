@@ -14,7 +14,7 @@ private class Baker : Baker<SpriteAuthoring>
     {
         AddComponent(new WorldPosition2D { Value = new float2(authoring.transform.position.x, authoring.transform.position.y) });
         AddComponent(new SpriteColor { Value = Color.White });
-        this.AddSpriteComponents(authoring.RenderID); // Render ID is client defined unique per-render archetype int. You can define it manually or for example use Material's instance ID or whatever else.
+        this.AddSpriteRenderComponents(authoring.RenderID); // Render ID is client defined unique per-render archetype int. You can define it manually or for example use Material's instance ID or whatever else.
     }
 }
 ```
