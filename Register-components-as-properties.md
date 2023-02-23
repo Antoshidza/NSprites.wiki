@@ -1,6 +1,6 @@
 First of all to let system render anything we need to send data to GPU. System does this using `ComputeBuffer`. So we need to tell system which entity component contains data related to render process. Such components should only contain this types of data:
 | int | float |
-| ------ | ------ |
+| :------ | :------ |
 | int2 | float2 |
 | int3 | float3 |
 | int4 | float4 |
