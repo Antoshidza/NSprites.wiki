@@ -1,4 +1,4 @@
-First of all to let system render anything we need to send data to GPU. System does this using `ComputeBuffer`. So we need to tell system which entity component contains data related to render process. Such components should only contain this types of data:
+First of all to let system render anything we need to send data to GPU. System does this using `ComputeBuffer`. So we need to tell system which entity component contains data related to render process. Such components should be blittable. You can use types below inside components:
 | int | float |
 | :------ | :------ |
 | int2 | float2 |
@@ -41,3 +41,31 @@ renderArchetypeStorage.BindComponentToShaderProperty(pos2D_propID, typeof(WorldP
 > :grey_exclamation: Note: If entity being rendered as sprite but has no declared component properties error will appear in console
 
 > :bulb: Tip: You can use NSPRITES_PROPERTY_FALLBACK_ENABLE directive to let system write default values if no component was attached to entity
+
+## How to use components with more than 1 field inside
+You can use any data layout (from 3.0.0 version) as long as component stays blittable. Like component below:
+```csharp
+// ...
+[assembly: InstancedPropertyComponent(typeof(SpriteColor), "_colorBuffer")]
+// ...
+public struct SpriteColor : IComponentData
+{
+    public Color color;
+    public float intensity;
+}
+```
+In shader then you need use custom struct instead of just HLSL built-in component. So instead of single `StructuredBuffer<float4>` we would define our custom struct `CustomColor`.
+```hlsl
+struct CustomColor
+{
+    float4 color;
+    float intensity;
+}
+
+// ...
+
+#if defined(UNITY_INSTANCING_ENABLED) || defined(UNITY_PROCEDURAL_INSTANCING_ENABLED) || defined(UNITY_STEREO_INSTANCING_ENABLED)
+    // ...
+    StructuredBuffer<CustomColor> _colorBuffer;
+#endif
+```
