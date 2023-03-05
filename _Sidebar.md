@@ -5,3 +5,6 @@
 4. [Register render](https://github.com/Antoshidza/NSprites/wiki/Register-render)
 5. [Create sprite entity](https://github.com/Antoshidza/NSprites/wiki/Create-sprite-entity)
 6. [Debug NSprites data](https://github.com/Antoshidza/NSprites/wiki/Debug-NSprites-data)
+
+# Other
+* [Changelog](https://github.com/Antoshidza/NSprites/wiki/Changelog)
