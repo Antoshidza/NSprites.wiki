@@ -1,3 +1,6 @@
+### v3.0.1
+Minor internal changes of how `PoprertyPointer` / `PropertyPointerChunk` baked to entity
+
 ### v3.0.0
 You can use any blittable component as shader `StructuredBuffer<T>` property. Previously only 1-filed component could be used. [Update details](https://github.com/Antoshidza/NSprites/pull/7). [Using components as properties details](https://github.com/Antoshidza/NSprites/wiki/Register-components-as-properties).
 Upgraid guide: There is no more PropertyFormat so all your
