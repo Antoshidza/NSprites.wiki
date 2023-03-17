@@ -1,3 +1,7 @@
+### v3.0.2
+Add `DebugSystem` (editor / development build only) which detect missed property-components for sprite renderers and wrong `PropertyPointer` / `PropertyPointerChunk` composition (if it somehow was setted wrong)
+You can use `NSPRITES_DEBUG_SYSTEM_DISABLE` to fully disable debug system from compilation if you doesn't need it
+
 ### v3.0.1
 Minor internal changes of how `PoprertyPointer` / `PropertyPointerChunk` baked to entity
 
