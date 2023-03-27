@@ -1,3 +1,8 @@
+### v3.1.0
+Update to entities 1.0.0-pre.65. Error / obsolete API fixing.
+* Fix asmdefs errors
+* Fix using obsolete API in NSprtiesUtils baker AddSpriteRenderComponents method
+
 ### v3.0.4
 Fix add rendering components methods missed `PropertyPointerChunk` component
 
