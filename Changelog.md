@@ -1,3 +1,6 @@
+### v3.1.1
+Fix invalid data sync for `EachUpdate` mode properties
+
 ### v3.1.0
 Update to entities 1.0.0-pre.65. Error / obsolete API fixing.
 * Fix asmdefs errors
