@@ -1,4 +1,4 @@
-### v3.1.1
+### v3.1.2
 Fix wrong reallocation with min capacity step greater than `1`
 
 ### v3.1.1
