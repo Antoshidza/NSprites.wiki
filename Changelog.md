@@ -1,4 +1,7 @@
 ### v3.1.1
+Fix wrong reallocation with min capacity step greater than `1`
+
+### v3.1.1
 Fix invalid data sync for `EachUpdate` mode properties
 
 ### v3.1.0
