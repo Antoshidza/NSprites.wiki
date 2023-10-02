@@ -22,10 +22,10 @@ Though you can do all things by yourself if you want
 if (!SystemAPI.ManagedAPI.TryGetSingleton<RenderArchetypeStorage>(out var renderArchetypeStorage))
     return;
 
-renderArchetypeStorage.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D), PropertyFormat.Float2);
+renderArchetypeStorage.BindComponentToShaderProperty("_pos2D", typeof(WorldPosition2D));
 // or overload method
 var pos2D_propID = Shader.PropertyToID("_pos2D");
-renderArchetypeStorage.BindComponentToShaderProperty(pos2D_propID, typeof(WorldPosition2D), PropertyFormat.Float2);
+renderArchetypeStorage.BindComponentToShaderProperty(pos2D_propID, typeof(WorldPosition2D));
 ```
 ***
 > :grey_exclamation: Note: If entity being rendered as sprite but has no declared component properties error will appear in console
