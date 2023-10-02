@@ -1,21 +1,11 @@
-First of all to let system render anything we need to send data to GPU. System does this using `ComputeBuffer`. So we need to tell system which entity component contains data related to render process. Such components should be blittable. You can use types below inside components:
-| int | float |
-| :------ | :------ |
-| int2 | float2 |
-| int3 | float3 |
-| int4 | float4 |
-| int2x2 | float2x2 |
-| int3x3 | float3x3 |
-| int4x4 | float4x4 |
-
-Matrix types are only square because HLSL only supports those.
+First of all to let system render anything we need to send data to GPU. System does this using `ComputeBuffer`. So we need to tell system which entity component contains data related to render process. Such components should be blittable.
 
 ## **How to register component as render property**
 
 ### Using `InstancedPropertyComponent` attribute
 ```csharp
 // ...
-[assembly: InstancedPropertyComponent(typeof(WorldPosition2D), "_pos2D", PropertyFormat.Float2)]
+[assembly: InstancedPropertyComponent(typeof(WorldPosition2D), "_pos2D")]
 // ...
 public struct WorldPosition2D : IComponentData
 {
