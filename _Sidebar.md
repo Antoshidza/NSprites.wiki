@@ -7,4 +7,5 @@
 6. [Debug NSprites data](https://github.com/Antoshidza/NSprites/wiki/Debug-NSprites-data)
 
 # Other
+* [Compatibility](https://github.com/Antoshidza/NSprites/wiki/Compatibility)
 * [Changelog](https://github.com/Antoshidza/NSprites/wiki/Changelog)
