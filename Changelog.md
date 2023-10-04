@@ -1,3 +1,7 @@
+### v3.1.7
+* Code refactoring
+* Fix sprites didn't get rendered until 1st reallocation
+
 ### v3.1.2
 Fix wrong reallocation with min capacity step greater than `1`
 
