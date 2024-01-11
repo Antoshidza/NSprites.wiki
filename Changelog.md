@@ -1,3 +1,11 @@
+### v4.0.0
+Remove `RegisterRender` overload with no `Bounds` parameter.
+This commit brings breaking changes. To upgrade to this version you need now use overload with explicit bounds parameter.
+
+### v3.2.0
+* storage now test if archetype with same id already registered and log an error if it is
+* client code now can clear storage which disposes all render archetypes (for example when you change game level and no more need previous archetypes)
+
 ### v3.1.7
 * Code refactoring
 * Fix sprites didn't get rendered until 1st reallocation
