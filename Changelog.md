@@ -1,3 +1,6 @@
+### v4.0.1
+Temporal fix for chunk components baking issues for unity6 / entities 1.2 compatibility
+
 ### v4.0.0
 Remove `RegisterRender` overload with no `Bounds` parameter.
 This commit brings breaking changes. To upgrade to this version you need now use overload with explicit bounds parameter.
