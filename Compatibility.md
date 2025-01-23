@@ -1,5 +1,5 @@
 There is few things we should care when talking about using NSprites in real projects. Since this package uses **GPU instancing**
-and `ComputeBuffer` on CPU side with `StructuredBuffer<T>` on GPU side (in shader) to send sprites data, we need platform and Graphics APU support
+and `ComputeBuffer` on CPU side with `StructuredBuffer<T>` on GPU side (in shader) to send sprites data, we need platform and Graphics API support
 this two.
 
 So you can see Platform and Graphics API compatibility tables.
